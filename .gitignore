@@ -1,0 +1,5 @@
+.env
+attendance.db
+models/
+venv/
+__pycache__/
