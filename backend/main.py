@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 
 BASE = Path(__file__).parent
 load_dotenv(BASE / ".env")
-KEY = os.getenv("ADMIN_KEY", "")
+KEY = os.getenv("ADMIN_KEY", "").strip().strip(chr(34))
 ZONE = ZoneInfo(os.getenv("TIMEZONE", "Asia/Kolkata"))
 MATCH = float(os.getenv("MATCH_THRESHOLD", "0.40"))
 
@@ -57,7 +57,7 @@ def db():
 
 def auth(x_key: str = Header("")):
     if not KEY or not secrets.compare_digest(x_key.encode(), KEY.encode()):
-        raise HTTPException(401, "Wrong teacher key")
+        raise HTTPException(401, "Wrong teacher key" if KEY else "ADMIN_KEY is not set on the server")
 
 app = FastAPI(title="Face Attendance", dependencies=[])
 
